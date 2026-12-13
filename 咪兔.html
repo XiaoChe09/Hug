@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>给最可爱的萌萌 🐾</title>
+  <style>
+    :root {
+      --bg-color: #FFFDF9;
+      --card-bg: #FFFFFF;
+      --pink-main: #FF8FA3;
+      --pink-light: #FFE5EC;
+      --pink-dark: #E05773;
+      --mint-light: #E8F5E9;
+      --text-main: #4A3B3C;
+      --text-sub: #8C7A7B;
+      --shadow: 0 10px 30px rgba(255, 143, 163, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* 顶部双城陪伴栏 */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--pink-light);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #4CAF50;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* 通用卡片样式 */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 183, 178, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      padding: 3px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    /* 第一幕：函数爱心与角色贴贴 */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #FFF9FA;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+      border: 1px dashed #FFCCD5;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pets-stage {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      height: 64px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+
+    .pet-box {
+      width: 60px;
+      height: 60px;
+      transition: transform 0.2s ease-out;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pink-dark);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--pink-light);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(224, 87, 115, 0.4);
+      border: 3px solid #fff;
+    }
+
+    .love-letter {
+      margin-top: 16px;
+      padding: 16px;
+      background: #FFF5F7;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-main);
+      display: none;
+      animation: fadeInUp 0.6s ease forwards;
+      border-left: 4px solid var(--pink-main);
+    }
+
+    /* 第二幕：消气泡泡与投喂小猫 */
+    .mood-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .mood-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bg {
+      width: 100%;
+      height: 12px;
+      background: #F3E9EA;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(90deg, #FFB3C1, #FF758F);
+      border-radius: 10px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bubble-arena {
+      position: relative;
+      height: 170px;
+      background: #FAF6F6;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .grievance-bubble {
+      padding: 8px 14px;
+      background: #fff;
+      border: 1.5px solid #FFCCD5;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.15s;
+    }
+
+    .grievance-bubble:active {
+      transform: scale(0.85);
+    }
+
+    .feed-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .feed-btn {
+      background: #FFF9FA;
+      border: 1.5px solid var(--pink-light);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .feed-btn:active {
+      transform: scale(0.94);
+      background: var(--pink-light);
+    }
+
+    .feed-btn span {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+
+    .feed-btn small {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cat-toast {
+      text-align: center;
+      font-size: 13px;
+      color: var(--pink-dark);
+      min-height: 22px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* 第三幕：兔子的3D翻牌小承诺 + 跨洋航线 + 同频心跳 */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .flip-card {
+      height: 115px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #FFF5F7 0%, #FFE5EC 100%);
+      border: 1.5px solid #FFCCD5;
+      color: var(--pink-dark);
+    }
+
+    .flip-front span {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .flip-front strong {
+      font-size: 13px;
+    }
+
+    .flip-front small {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .flip-back {
+      background: #FFF9FA;
+      border: 1.5px solid var(--pink-main);
+      color: var(--text-main);
+      transform: rotateY(180deg);
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* 跨洋飞行航线 */
+    .flight-box {
+      background: #F4F9FF;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      border: 1px solid #DCEBFA;
+    }
+
+    .cities-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #3B6998;
+      margin-bottom: 12px;
+    }
+
+    .track {
+      position: relative;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .track-line {
+      width: 100%;
+      height: 3px;
+      border-bottom: 2px dashed #90CAF9;
+    }
+
+    .plane-icon {
+      position: absolute;
+      left: 0%;
+      font-size: 22px;
+      transition: left 0.4s ease-out;
+      transform: translateX(-10%);
+    }
+
+    .fly-btn {
+      width: 100%;
+      padding: 10px;
+      background: #5C9CE6;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fly-btn:active {
+      background: #4A89D4;
+    }
+
+    /* 同频心跳长按互动 */
+    .heartbeat-zone {
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--pink-light);
+    }
+
+    .paws-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin: 18px 0 12px;
+    }
+
+    .paw-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cat-paw {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      box-shadow: 0 6px 16px rgba(255, 143, 163, 0.3);
+    }
+
+    .cat-paw.pressing {
+      transform: scale(0.92);
+      background: var(--pink-main);
+      color: #fff;
+    }
+
+    .rabbit-paw {
+      background: #F2EFE9;
+      color: #9E9589;
+    }
+
+    .rabbit-paw.connected {
+      background: #FFE5EC;
+      color: var(--pink-dark);
+      animation: heartbeat 0.8s infinite;
+      box-shadow: 0 0 25px rgba(255, 117, 143, 0.6);
+    }
+
+    .paw-label {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .final-message {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: linear-gradient(135deg, #FF8FA3 0%, #FFB3C1 100%);
+      color: #fff;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1.05); }
+      75% { transform: scale(1.18); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部双城陪伴状态栏 -->
+  <div class="top-bar">
+    <div class="status-badge">
+      <span class="dot"></span>
+      <span>兔子在线求原谅中</span>
+    </div>
+    <div id="local-time">无论时差几小时，心都在一起</div>
+  </div>
+
+  <div class="container">
+
+    <!-- 第一幕：函数爱心与贴贴 -->
+    <section class="card">
+      <span class="section-tag">01 · 我很喜欢你呀。</span>
+      <h2>向右拖动滑块，把心拼完整</h2>
+      <p class="subtitle">参数越大，我对你的想念就越浓烈。</p>
+
+      <div class="canvas-wrapper">
+        <canvas id="heartCanvas"></canvas>
+        <!-- 底部兔子与小猫 SVG 互动层 -->
+        <div class="pets-stage">
+          <!-- 兔子 SVG -->
+          <div class="pet-box" id="rabbitPet">
+            <svg viewBox="0 0 100 100">
+              <ellipse cx="38" cy="28" rx="7" ry="22" fill="#FFF" stroke="#E0C3C6" stroke-width="3" transform="rotate(-10 38 28)"/>
+              <ellipse cx="38" cy="28" rx="3" ry="15" fill="#FFC2CD" transform="rotate(-10 38 28)"/>
+              <ellipse cx="62" cy="28" rx="7" ry="22" fill="#FFF" stroke="#E0C3C6" stroke-width="3" transform="rotate(10 62 28)"/>
+              <ellipse cx="62" cy="28" rx="3" ry="15" fill="#FFC2CD" transform="rotate(10 62 28)"/>
+              <circle cx="50" cy="62" r="26" fill="#FFF" stroke="#E0C3C6" stroke-width="3"/>
+              <ellipse cx="34" cy="66" rx="5" ry="3" fill="#FFB3C1" opacity="0.7"/>
+              <ellipse cx="66" cy="66" rx="5" ry="3" fill="#FFB3C1" opacity="0.7"/>
+              <circle cx="40" cy="58" r="3" fill="#4A3B3C"/>
+              <circle cx="60" cy="58" r="3" fill="#4A3B3C"/>
+              <path d="M47 64 Q50 67 53 64" stroke="#FF8FA3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- 小猫 SVG -->
+          <div class="pet-box" id="catPet">
+            <svg viewBox="0 0 100 100">
+              <polygon points="24,48 30,22 46,38" fill="#FFF5E4" stroke="#D4B499" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="76,48 70,22 54,38" fill="#D4B499" stroke="#D4B499" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="50" cy="62" r="26" fill="#FFF5E4" stroke="#D4B499" stroke-width="3"/>
+              <path d="M55 37 A26 26 0 0 1 75 56 Q62 54 55 37 Z" fill="#E6B89C"/>
+              <ellipse cx="34" cy="66" rx="5" ry="3" fill="#FFB3C1" opacity="0.8"/>
+              <ellipse cx="66" cy="66" rx="5" ry="3" fill="#FFB3C1" opacity="0.8"/>
+              <circle cx="40" cy="58" r="3.2" fill="#4A3B3C"/>
+              <circle cx="60" cy="58" r="3.2" fill="#4A3B3C"/>
+              <path d="M45 65 Q47.5 68 50 65 Q52.5 68 55 65" stroke="#4A3B3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>心动频率 (a = <span id="aVal">1.0</span>)</span>
+          <span id="heartStatus">继续向右滑一点~</span>
+        </div>
+        <input type="range" id="heartSlider" min="0" max="25" step="0.2" value="1" />
+      </div>
+
+      <!-- 滑满后解锁的道歉小作文 -->
+      <div class="love-letter" id="loveLetter">
+        <strong>致我最爱的宝宝：</strong><br/>
+        刚才吵架的时候，这只笨兔子又没控制好情绪，让你受委屈了呀。虽然我们隔着屏幕和时差，没办法立刻抱抱你，但你难过的时候我比谁都心疼。你不要生气和难过了，原谅我好不好？
+      </div>
+    </section>
+
+    <!-- 第二幕：消气泡泡与投喂小猫 -->
+    <section class="card">
+      <span class="section-tag">02 · 情绪清理站</span>
+      <h2>戳破不开心，投喂小猫咪</h2>
+      <p class="subtitle">把剩下的小委屈统统戳爆，再吃点好吃的消消气</p>
+
+      <div class="mood-bar-wrap">
+        <div class="mood-info">
+          <span>小猫开心值</span>
+          <span id="moodPercent">30%</span>
+        </div>
+        <div class="progress-bg">
+          <div class="progress-fill" id="moodFill"></div>
+        </div>
+      </div>
+
+      <!-- 委屈泡泡池 -->
+      <div class="bubble-arena" id="bubbleArena">
+        <div class="grievance-bubble" onclick="popBubble(this, '我去面壁思过T^T')">😤 兔子太笨了</div>
+        <div class="grievance-bubble" onclick="popBubble(this, '抱抱，委屈统统飞走。')">🥺 刚才有点小委屈</div>
+        <div class="grievance-bubble" onclick="popBubble(this, '不要不理我T^T')">💢 不想理你</div>
+        <div class="grievance-bubble" onclick="popBubble(this, '哪怕隔着屏幕也要抱一起哄哄。')">🌧️ 好想抱抱</div>
+        <div class="grievance-bubble" onclick="popBubble(this, '不开心已经变成小花花了 🌸')">☁️ 脑袋里的小乌云</div>
+      </div>
+
+      <!-- 投喂按钮 -->
+      <div class="feed-actions">
+        <div class="feed-btn" onclick="feedCat('小鱼干', 15)">
+          <span>🐟</span>
+          <small>喂小鱼干</small>
+        </div>
+        <div class="feed-btn" onclick="feedCat('冰阔落/奶茶', 15)">
+          <span>🧋</span>
+          <small>请喝奶茶</small>
+        </div>
+        <div class="feed-btn" onclick="feedCat('顺毛摸摸头', 20)">
+          <span>🐾</span>
+          <small>顺毛摸头</small>
+        </div>
+      </div>
+
+      <div class="cat-toast" id="catToast">点击上方气泡戳破它们，或者投喂小猫~</div>
+    </section>
+
+    <!-- 第三幕：异国恋专属（兔子的翻牌小承诺 + 跨洋航班 + 同频心跳） -->
+    <section class="card">
+      <span class="section-tag">03 · 跨越距离的偏爱</span>
+      <h2>我想和你说呀。</h2>
+      <p class="subtitle">点击卡片翻开，看看笨兔子在心里偷偷记下的事</p>
+
+      <!-- 3D 翻牌承诺卡片 -->
+      <div class="promise-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span>💌</span>
+              <strong>关于吵架</strong>
+              <small>点我翻开</small>
+            </div>
+            <div class="flip-back">
+              再吵再闹我们也要一直在一起，永生永世，不好意思总是让你不高兴，抱抱，辛苦你了，谢谢你喜欢我喜欢那么久。
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span>🌙</span>
+              <strong>关于时差</strong>
+              <small>点我翻开</small>
+            </div>
+            <div class="flip-back">
+              我们的作息和时间都错开，但都在尽力弥补对方，抱抱。有时间就多打电话吧，我真的很喜欢很喜欢听你的声音，真的听了什么都好了，很有效的，我好喜欢你。
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span>🧸</span>
+              <strong>关于想念</strong>
+              <small>点我翻开</small>
+            </div>
+            <div class="flip-back">
+              不能在身边的日子里，会用更多的分享欲和电话，把距离感通通赶跑，我很喜欢听你的声音呀，很治愈的声音，特别依赖，没有听到就觉得少了什么。
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span>✈️</span>
+              <strong>关于情绪</strong>
+              <small>点我翻开</small>
+            </div>
+            <div class="flip-back">
+              每一次吵架都是为了更好的明天和我们，希望你不要嫌弃我呀。你很重要，我很喜欢你的。我也想我们减少吵架，我们一点一点来吧，总会有办法的，我们一定要一直在一起，我喜欢你。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 跨洋飞行航线 -->
+      <div class="flight-box">
+        <div class="cities-row">
+          <span>🐰 兔子的城市</span>
+          <span id="flightStatus">点击加速奔向你</span>
+          <span>小猫的城市 🐱</span>
+        </div>
+        <div class="track">
+          <div class="track-line"></div>
+          <div class="plane-icon" id="planeIcon">✈️</div>
+        </div>
+        <button class="fly-btn" id="flyBtn" onclick="boostFlight()">点我加速跨越山海 💨</button>
+      </div>
+
+      <!-- 同频心跳长按互动 -->
+      <div class="heartbeat-zone">
+        <p style="font-size: 13px; font-weight: 600; color: var(--text-main);">
+          最后一步：长按左边的「小猫爪印」1.5秒<br/>
+          <span style="font-size: 12px; color: var(--text-sub); font-weight: normal;">跨洋连接另一端的兔子心跳</span>
+        </p>
+
+        <div class="paws-container">
+          <button class="paw-btn cat-paw" id="catPawBtn">
+            🐾
+            <span class="paw-label">长按这里</span>
+          </button>
+          <div style="color: var(--pink-main); font-size: 18px;">•••</div>
+          <div class="paw-btn rabbit-paw" id="rabbitPawBtn">
+            🐰
+            <span class="paw-label" id="rabbitStatusText">等待感应</span>
+          </div>
+        </div>
+
+        <div class="final-message" id="finalMessage">
+          💓 心跳已同频了呀，抱抱<br/>
+          虽然现在隔着远距离，但我的心永远在你那里，永远惦记你。和好啦，我最爱你呀。
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // 1. 更新顶部本地时间显示
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('local-time').textContent = `你的时间 ${hours}:${mins} · 兔子永远在线`;
+    }
+    updateTime();
+    setInterval(updateTime, 10000);
+
+    // 2. 函数爱心绘制与双宠贴贴动画
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    const slider = document.getElementById('heartSlider');
+    const aValText = document.getElementById('aVal');
+    const heartStatus = document.getElementById('heartStatus');
+    const loveLetter = document.getElementById('loveLetter');
+    const rabbitPet = document.getElementById('rabbitPet');
+    const catPet = document.getElementById('catPet');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      drawHeart(parseFloat(slider.value));
+    }
+
+    function drawHeart(a) {
+      const width = canvas.parentElement.clientWidth;
+      const height = canvas.parentElement.clientHeight;
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width / 2;
+      const centerY = height / 2 + 12;
+      const scale = Math.min(width, height) / 4.8;
+
+      ctx.beginPath();
+      ctx.strokeStyle = '#FF5C8A';
+      ctx.lineWidth = 2;
+
+      const maxX = Math.sqrt(3.3);
+      const step = 0.005;
+      let first = true;
+
+      for (let x = -maxX; x <= maxX; x += step) {
+        const term1 = Math.pow(Math.abs(x), 2 / 3);
+        const underRoot = Math.max(0, 3.3 - x * x);
+        const term2 = 0.9 * Math.sqrt(underRoot) * Math.sin(a * Math.PI * x);
+        const y = term1 + term2;
+
+        const canvasX = centerX + x * scale;
+        const canvasY = centerY - y * scale;
+
+        if (first) {
+          ctx.moveTo(canvasX, canvasY);
+          first = false;
+        } else {
+          ctx.lineTo(canvasX, canvasY);
+        }
+      }
+      ctx.stroke();
+
+      const progress = a / 25;
+      const moveDist = progress * (width * 0.24);
+      rabbitPet.style.transform = `translateX(${moveDist}px) rotate(${progress * 8}deg)`;
+      catPet.style.transform = `translateX(-${moveDist}px) rotate(-${progress * 8}deg)`;
+
+      if (a >= 22) {
+        heartStatus.textContent = '爱心已填满！解锁小作文 💌';
+        loveLetter.style.display = 'block';
+      } else {
+        heartStatus.textContent = '继续向右滑一点~';
+      }
+    }
+
+    slider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      aValText.textContent = val.toFixed(1);
+      drawHeart(val);
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // 3. 消气泡泡与投喂小猫
+    let moodScore = 30;
+    const moodFill = document.getElementById('moodFill');
+    const moodPercent = document.getElementById('moodPercent');
+    const catToast = document.getElementById('catToast');
+    const bubbleArena = document.getElementById('bubbleArena');
+
+    function updateMood(add, msg) {
+      moodScore = Math.min(100, moodScore + add);
+      moodFill.style.width = moodScore + '%';
+      moodPercent.textContent = moodScore >= 100 ? '100% (超开心!)' : moodScore + '%';
+      catToast.textContent = msg;
+    }
+
+    function popBubble(el, msg) {
+      el.style.transform = 'scale(1.3)';
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.remove();
+        if (bubbleArena.children.length === 0) {
+          bubbleArena.innerHTML = '<div style="color:#E05773;font-weight:600;font-size:14px;">✨ 所有不开心都被你消灭光啦！</div>';
+        }
+      }, 150);
+      updateMood(12, msg);
+    }
+
+    function feedCat(item, pts) {
+      updateMood(pts, `投喂了【${item}】！小猫发出呼噜呼噜的声音~`);
+    }
+
+    // 4. 跨洋飞行航线
+    let flightProgress = 0;
+    const planeIcon = document.getElementById('planeIcon');
+    const flightStatus = document.getElementById('flightStatus');
+    const flyBtn = document.getElementById('flyBtn');
+
+    function boostFlight() {
+      if (flightProgress >= 100) return;
+      flightProgress = Math.min(100, flightProgress + 25);
+      planeIcon.style.left = `calc(${flightProgress}% - ${flightProgress === 100 ? 24 : 0}px)`;
+
+      if (flightProgress < 100) {
+        flightStatus.textContent = `已跨越 ${flightProgress}% 的距离...`;
+      } else {
+        flightStatus.textContent = '已安全降落在你身边！';
+        flyBtn.textContent = '下一站永远是你的城市 ❤️';
+        flyBtn.style.background = '#4CAF50';
+      }
+    }
+
+    // 5. 长按同频心跳交互
+    const catPawBtn = document.getElementById('catPawBtn');
+    const rabbitPawBtn = document.getElementById('rabbitPawBtn');
+    const rabbitStatusText = document.getElementById('rabbitStatusText');
+    const finalMessage = document.getElementById('finalMessage');
+    let pressTimer = null;
+
+    function startPress(e) {
+      e.preventDefault();
+      catPawBtn.classList.add('pressing');
+      rabbitStatusText.textContent = '正在连接...';
+
+      pressTimer = setTimeout(() => {
+        rabbitPawBtn.classList.add('connected');
+        rabbitStatusText.textContent = '心跳同频中';
+        finalMessage.style.display = 'block';
+        if (navigator.vibrate) {
+          navigator.vibrate([100, 80, 100, 80, 200]);
+        }
+      }, 1500);
+    }
+
+    function cancelPress() {
+      catPawBtn.classList.remove('pressing');
+      if (!rabbitPawBtn.classList.contains('connected')) {
+        clearTimeout(pressTimer);
+        rabbitStatusText.textContent = '等待感应';
+      }
+    }
+
+    catPawBtn.addEventListener('touchstart', startPress, { passive: false });
+    catPawBtn.addEventListener('touchend', cancelPress);
+    catPawBtn.addEventListener('mousedown', startPress);
+    catPawBtn.addEventListener('mouseup', cancelPress);
+    catPawBtn.addEventListener('mouseleave', cancelPress);
+  </script>
+</body>
+</html>
